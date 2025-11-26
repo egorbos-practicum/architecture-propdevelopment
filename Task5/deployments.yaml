@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end
+  namespace: propdevelopment-isolation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-end
+      role: front-end
+  template:
+    metadata:
+      labels:
+        app: front-end
+        role: front-end
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-end-api
+  namespace: propdevelopment-isolation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: back-end-api
+      role: back-end-api
+  template:
+    metadata:
+      labels:
+        app: back-end-api
+        role: back-end-api
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-front-end
+  namespace: propdevelopment-isolation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-front-end
+      role: admin-front-end
+  template:
+    metadata:
+      labels:
+        app: admin-front-end
+        role: admin-front-end
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-back-end-api
+  namespace: propdevelopment-isolation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-back-end-api
+      role: admin-back-end-api
+  template:
+    metadata:
+      labels:
+        app: admin-back-end-api
+        role: admin-back-end-api
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29
+        ports:
+        - containerPort: 80
